@@ -9,26 +9,26 @@ This is an automated Python project that monitors live Minnesota Timberwolves ho
 3. **Monitors the Play By Play:** If active, the script polls the game summary every 30 seconds, filtering strictly for **opponent** free throw misses (`1 of 2` followed by `2 of 2` by the same player).
 4. **Alert:** As soon as the promotion triggers, it sends a notification to your `ntfy.sh` topic and exits. If the game isn't in the 4th quarter, the alert exits pretty quickly thereafter.
 
-## Structure
+## The Main Structure
 
 There's really only two main files for this project:
 
 * `wolves_chicken.py` — Main monitoring script using ESPN's scoreboard and summary APIs.
 * `.github/workflows/wolves.yml` — GitHub Actions workflow that runs the script automatically.
 
-## Setup
+## How You Can Set Up Your Chik-Fil-A Alerts
 
-### 1. Subscribe to Alerts
-Download the **ntfy** app or open it in your browser, and subscribe to the topic URL set in `ALERT_URL` inside `wolves_chicken.py` (for example, `https://ntfy.sh/my_timberwolves_chicken_alerts`).
+### 1. Subscribe to the Alerts
+You'll need to download the **ntfy** app or open it in your browser, and subscribe to the topic URL set in `ALERT_URL` inside `wolves_chicken.py` (for example, `https://ntfy.sh/my_timberwolves_chicken_alerts`).
 
 > **Tip:** Since public `ntfy.sh` topics can be subscribed to by anyone who guesses the name, consider changing the topic string in `ALERT_URL` to something unique.
 
-### 2. Automated Alerts
-The workflow in `.github/workflows/wolves.yml` handles scheduling automatically:
-* Runs every 5–15 minutes during typical game windows.
+### 2. Make Alerts Automated
+`.github/workflows/wolves.yml` handles scheduling automatically:
+* It runs every 5–15 minutes during game times.
 * Uses `concurrency` with `cancel-in-progress: false` so runs don't stack up while a game is actively being monitored.
 
 To try it out manually:
 1. Go to the **Actions** tab in this repo.
 2. Select **Wolves Chicken Monitor** from the left sidebar.
-3. Click **Run workflow** → **Run workflow**.
+3. Then **Run workflow** → **Run workflow**.
